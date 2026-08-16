@@ -1,5 +1,12 @@
 import { test, expect } from '@playwright/test';
 
+// The Playwright webServer is a single shared process, so reset state
+// before each test to keep column counts deterministic.
+test.beforeEach(async ({ request }) => {
+  const tasks = await (await request.get('/api/tasks')).json();
+  for (const task of tasks) await request.delete(`/api/tasks/${task.id}`);
+});
+
 test('user can add, advance, and delete a task end to end', async ({ page }) => {
   await page.goto('/');
 
@@ -24,6 +31,11 @@ test('user can add, advance, and delete a task end to end', async ({ page }) => 
   const doneColumn = page.locator('.column[data-status="done"]');
   await expect(doneColumn.getByText('Buy milk')).toBeVisible();
   await expect(page.locator('[data-count="done"]')).toHaveText('1');
+
+  // A completed task is marked done (drives the strikethrough styling).
+  const doneTask = doneColumn.locator('.task', { hasText: 'Buy milk' });
+  await expect(doneTask).toHaveClass(/done/);
+  await expect(doneTask.locator('.task-title')).toHaveCSS('text-decoration-line', 'line-through');
 
   // Delete the task.
   await doneColumn.getByRole('button', { name: 'Delete' }).click();

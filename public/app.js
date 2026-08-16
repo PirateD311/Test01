@@ -115,13 +115,15 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const title = titleInput.value.trim();
   if (!title) return;
+  // Clear immediately so typing the next task during the request isn't clobbered.
+  titleInput.value = '';
+  titleInput.focus();
   try {
     await api('/api/tasks', { method: 'POST', body: JSON.stringify({ title }) });
-    titleInput.value = '';
-    titleInput.focus();
     toast('Task added');
     await refresh();
   } catch (err) {
+    titleInput.value = title;
     toast(err.message);
   }
 });
