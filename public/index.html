@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test01 Task Board</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Test01 Task Board</h1>
+      <p class="subtitle">A tiny full-stack demo running in a Cloud Agent environment.</p>
+    </header>
+
+    <main class="app-main">
+      <form id="new-task-form" class="new-task">
+        <input
+          id="new-task-title"
+          name="title"
+          type="text"
+          placeholder="Add a new task…"
+          autocomplete="off"
+          required
+        />
+        <button type="submit">Add task</button>
+      </form>
+
+      <section class="board" aria-label="Task board">
+        <div class="column" data-status="todo">
+          <h2>To do <span class="count" data-count="todo">0</span></h2>
+          <ul class="task-list" data-list="todo"></ul>
+        </div>
+        <div class="column" data-status="doing">
+          <h2>In progress <span class="count" data-count="doing">0</span></h2>
+          <ul class="task-list" data-list="doing"></ul>
+        </div>
+        <div class="column" data-status="done">
+          <h2>Done <span class="count" data-count="done">0</span></h2>
+          <ul class="task-list" data-list="done"></ul>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
